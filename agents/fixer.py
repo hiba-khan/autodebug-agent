@@ -2,6 +2,14 @@
 
 #file - 5
 
+'''
+this fixer takes :
+The broken code
+The error
+The fix strategy from the planner from the planner agent
+
+And gives back one thing — the actual corrected working code. clock it'''
+
 import os
 from groq import Groq
 from dotenv import load_dotenv
@@ -11,11 +19,11 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 def fixer_agent(code: str, error: str, fix_strategy: str) -> dict:
     """
-    The Fixer Agent takes the broken code + planner's strategy
+    This is where the Fixer Agent takes the broken code + planner's strategy
     and asks Groq to write the actual fixed code.
     
-    Input:  broken code + error + fix strategy
-    Output: fixed code
+    input:  broken code + error + fix strategy
+    output: fixed code
     """
 
     prompt = f"""You are a Python debugging expert. Fix the broken code below.
@@ -40,7 +48,7 @@ Rules:
 """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[{"role": "user", "content": prompt}],
         temperature=0.1
     )

@@ -37,7 +37,7 @@ DIFFICULTY: <Easy, Medium, or Hard>
     # Send prompt to Groq's Llama3 model
     # llama-3.3-70b-versatile means: Llama3, 70 billion parameters, 8192 token context
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "user",
